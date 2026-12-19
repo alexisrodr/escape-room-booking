@@ -16,5 +16,3 @@ const resultado = SalaSchema.safeParse(sala);
 console.log(
   resultado.success ? 'sala válida' : mostrarErrores(resultado.error),
 );
-
-const mal: number = 'hola';
