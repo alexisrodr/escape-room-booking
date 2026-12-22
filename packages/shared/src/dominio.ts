@@ -1,6 +1,12 @@
 import { z } from 'zod';
 
+//Roles
+
 export const RolSchema = z.enum(['admin', 'cliente']);
+
+export type Rol = z.infer<typeof RolSchema>;
+
+//Usuarios
 
 export const UsuarioSchema = z.object({
   id: z.number().int().positive(),
@@ -9,8 +15,17 @@ export const UsuarioSchema = z.object({
   rol: RolSchema,
 });
 
-export type Rol = z.infer<typeof RolSchema>;
 export type Usuario = z.infer<typeof UsuarioSchema>;
+
+export const CrearUsuarioSchema = z.object({
+  nombre: z.string().min(1),
+  email: z.email(),
+  password: z.string().min(8),
+});
+
+export type CrearUsuario = z.infer<typeof CrearUsuarioSchema>;
+
+//Salas
 
 const SalaBase = z.object({
   id: z.number().int().positive(),
@@ -45,6 +60,8 @@ export type Sala = z.infer<typeof SalaSchema>;
 export type CrearSala = z.infer<typeof CrearSalaSchema>;
 export type ActualizarSala = z.infer<typeof ActualizarSalaSchema>;
 
+//Reservas
+
 export const EstadoReservaSchema = z.enum(['confirmada', 'cancelada']);
 
 const ReservaBase = z.object({
@@ -71,14 +88,7 @@ export const CrearReservaSchema = ReservaBase.pick({
   inicio: true,
 });
 
-export const CrearUsuarioSchema = z.object({
-  nombre: z.string().min(1),
-  email: z.email(),
-  password: z.string().min(8),
-});
-
 export type CrearReserva = z.infer<typeof CrearReservaSchema>;
-export type CrearUsuario = z.infer<typeof CrearUsuarioSchema>;
 
 export function mostrarErrores(error: z.ZodError): string[] {
   return error.issues.map((i) => `${i.path.join('.')}: ${i.message}`);
