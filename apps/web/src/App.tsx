@@ -12,9 +12,9 @@ function App() {
 
   return (
     <main>
-      <h1>Escape Rooms</h1>
+      <h1 className='font-bold text-center text-4xl mb-10'>Escape Rooms</h1>
       {salasDemo.length > 0 ? (
-        <section className="card-grid">
+        <section className="grid gap-1.5 grid-cols-4 place-content-center">
           {salasDemo.map((s) => (
             <SalaCard
               key={s.id}
@@ -28,7 +28,7 @@ function App() {
         <p>No se encontraron salas.</p>
       )}
       {seleccionada && (
-        <aside>
+        <aside className='my-10 text-center'>
           <h2>{seleccionada.nombre}</h2>
           <p>
             Cada turno dura {seleccionada.duracionMin} min y la sala se resetea

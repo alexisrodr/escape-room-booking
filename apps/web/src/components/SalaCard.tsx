@@ -11,10 +11,10 @@ const formatoPrecio = new Intl.NumberFormat('es-AR', {
   currency: 'ARS',
   maximumFractionDigits: 0,
 });
-
+//flex
 const SalaCard = ({ sala, seleccionada, onSeleccionar }: SalaCardProps) => {
   return (
-    <article className={seleccionada ? 'card card--activa' : 'card'}>
+    <article className={seleccionada ? 'flex flex-col p-1.5 rounded-md bg-neutral-100 border-black' : 'flex flex-col p-1.5 rounded-md bg-white shadow-sm'}>
       <h3>{sala.nombre}</h3>
       <p>
         {sala.tematica} - Dificultad: {sala.dificultad}/5
