@@ -1,4 +1,5 @@
 import type { Sala } from '@escape/shared';
+import { formatoPrecio } from '../lib/formato';
 
 type SalaCardProps = {
   sala: Sala;
@@ -6,12 +7,6 @@ type SalaCardProps = {
   onSeleccionar: (id: number) => void;
 };
 
-const formatoPrecio = new Intl.NumberFormat('es-AR', {
-  style: 'currency',
-  currency: 'ARS',
-  maximumFractionDigits: 0,
-});
-//flex
 const SalaCard = ({ sala, seleccionada, onSeleccionar }: SalaCardProps) => {
   return (
     <article
