@@ -5,7 +5,7 @@ import { formatoPrecio } from '../lib/formato';
 import { Dificultad } from './Dificultad';
 import { ErrorMensaje } from './ErrorMensaje';
 import { claseEnlace } from './estilos';
-import { ReservaRapida } from './ReservaRapida';
+import { FormularioReserva } from './FormularioReserva';
 
 function Dato({
   etiqueta,
@@ -82,8 +82,7 @@ export function DetalleSala({ id }: { id: number }) {
           </span>
         </Dato>
       </dl>
-
-      <ReservaRapida sala={sala} />
+      <FormularioReserva sala={sala} />
     </div>
   );
 }
