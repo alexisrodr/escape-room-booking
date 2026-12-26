@@ -90,6 +90,8 @@ export const CrearReservaSchema = ReservaBase.pick({
 
 export type CrearReserva = z.infer<typeof CrearReservaSchema>;
 
+///ERRORES
+
 export function mostrarErrores(error: z.ZodError): string[] {
   return error.issues.map((i) => `${i.path.join('.')}: ${i.message}`);
 }

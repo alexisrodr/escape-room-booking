@@ -2,13 +2,14 @@ import type { ReactNode } from 'react';
 import { useSala } from '../hooks/useSala';
 import { formatoPrecio } from '../lib/formato';
 import { ErrorMensaje } from './ErrorMensaje';
+import { Link } from 'react-router';
+import { ReservaRapida } from './ReservaRapida';
 
 type DetalleSalaProps = {
   id: number;
-  onCerrar: () => void;
 };
 
-export function DetalleSala({ id, onCerrar }: DetalleSalaProps) {
+export function DetalleSala({ id }: DetalleSalaProps) {
   const { data: sala, isPending, isError, error, refetch } = useSala(id);
 
   let contenido: ReactNode;
@@ -44,20 +45,20 @@ export function DetalleSala({ id, onCerrar }: DetalleSalaProps) {
         <p className="mt-2 font-medium">
           {formatoPrecio.format(sala.precioPorJugador)} por jugador
         </p>
+        <ReservaRapida sala={sala} />
       </>
     );
   }
 
   return (
-    <aside className="mt-6 rounded-xl bg-primary-900 p-4">
+    <div>
       {contenido}
-      <button
+      <Link
         type="button"
-        onClick={onCerrar}
-        className="mt-3 rounded-lg border border-primary-500 bg-primary-100 px-3 py-1 text-sm hover:bg-primary-500"
-      >
-        Cerrar
-      </button>
-    </aside>
+        className="mt-3 rounded-lg border border-primary-500 bg-primary-100 px-3 py-1 text-sm hover:bg-primary-500" 
+        to="/salas">
+        ← Volver a las salas
+      </Link>
+    </div>
   );
 }

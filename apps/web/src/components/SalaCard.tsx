@@ -1,20 +1,16 @@
 import type { Sala } from '@escape/shared';
 import { formatoPrecio } from '../lib/formato';
+import { Link } from 'react-router';
 
 type SalaCardProps = {
   sala: Sala;
-  seleccionada: boolean;
-  onSeleccionar: (id: number) => void;
 };
 
-const SalaCard = ({ sala, seleccionada, onSeleccionar }: SalaCardProps) => {
+const SalaCard = ({ sala }: SalaCardProps) => {
   return (
-    <article
-      className={
-        seleccionada
-          ? 'flex flex-col p-1.5 rounded-md shadow-xl bg-primary-500 w-100 min-w-100 border-amber-100 border-2'
-          : 'flex flex-col p-1.5 rounded-md shadow-xl bg-primary-100 w-100 min-w-100'
-      }
+    <Link
+      to={`/salas/${sala.id}`}
+      className={'flex flex-col p-1.5 rounded-md shadow-xl bg-primary-100 w-100 min-w-100'}
     >
       <h3>{sala.nombre}</h3>
       <p>
@@ -25,10 +21,7 @@ const SalaCard = ({ sala, seleccionada, onSeleccionar }: SalaCardProps) => {
       </p>
       <p>Duración: {sala.duracionMin} minutos.</p>
       <p>{formatoPrecio.format(sala.precioPorJugador)} por jugador</p>
-      <button type="button" onClick={() => onSeleccionar(sala.id)}>
-        Ver detalle
-      </button>
-    </article>
+    </Link>
   );
 };
 
