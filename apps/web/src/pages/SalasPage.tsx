@@ -1,16 +1,13 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { useDebouncedValue } from "../hooks/useDebouncedValue";
-import { useSalas } from "../hooks/useSalas";
-import { Cargando } from "../components/Cargando";
-import { ErrorMensaje } from "../components/ErrorMensaje";
-import { SinResultados } from "../components/SinResultados";
-import SalaCard from "../components/SalaCard";
-import { Filtros } from "../components/Filtros";
-
-
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
+import { useSalas } from '../hooks/useSalas';
+import { Cargando } from '../components/Cargando';
+import { ErrorMensaje } from '../components/ErrorMensaje';
+import { SinResultados } from '../components/SinResultados';
+import { Filtros } from '../components/Filtros';
+import { SalaCard } from '../components/SalaCard';
 
 export const SalasPage = () => {
-
   const [texto, setTexto] = useState('');
   const [dificultad, setDificultad] = useState<number | 'todas'>('todas');
   const [jugadores, setJugadores] = useState('');
@@ -62,20 +59,17 @@ export const SalasPage = () => {
     contenido = <SinResultados onLimpiar={limpiarFiltros} />;
   } else {
     contenido = (
-      <section className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {salasFiltradas.map((sala) => (
-          <SalaCard
-            key={sala.id}
-            sala={sala}
-          />
+          <SalaCard sala={sala} />
         ))}
       </section>
     );
   }
 
-
   return (
-    <main>
+    <main className="space-y-6">
+      <h1 className="text-2xl font-bold text-white">Salas de escape</h1>
       <Filtros
         texto={texto}
         dificultad={dificultad}
@@ -86,18 +80,14 @@ export const SalasPage = () => {
         onJugadores={setJugadores}
         onLimpiar={limpiarFiltros}
       />
-      <p className="mb-4 text-sm text-slate-400 text-center">
-        Mostrando {salasFiltradas.length} de {todas.length} salas
-      </p>
 
       {!isPending && !isError && (
-        <p className="mb-4 text-sm text-slate-600">
+        <p className="text-sm text-slate-400" aria-live="polite">
           Mostrando {salasFiltradas.length} de {todas.length} salas
         </p>
       )}
 
       {contenido}
-
     </main>
-  )
-}
+  );
+};

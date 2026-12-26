@@ -1,4 +1,5 @@
 import type { RefObject } from 'react';
+import { claseBotonPrimario, claseCampo, claseEtiqueta } from './estilos';
 
 type FiltrosProps = {
   texto: string;
@@ -22,50 +23,72 @@ export const Filtros = ({
   onLimpiar,
 }: FiltrosProps) => {
   return (
-    <div className="grid grid-cols-4 px-15 py-4 mx-auto my-5 bg-primary-900 rounded-3xl w-200 justify-center items-center place-items-center">
-      <input
-        ref={inputRef}
-        id="search"
-        type="text"
-        placeholder="Buscar"
-        value={texto}
-        onChange={(e) => onTexto(e.target.value)}
-        className="mx-3"
-      />
-      <select
-        name="dificultad"
-        value={dificultad}
-        onChange={(e) =>
-          onDificultad(
-            e.target.value === 'todas' ? 'todas' : Number(e.target.value),
-          )
-        }
-        className="bg-primary-900 mx-3"
-      >
-        <option value="todas" selected>
-          Todas
-        </option>
-        {[1, 2, 3, 4, 5].map((n) => (
-          <option key={n} value={n}>
-            {n}
+    <section
+      aria-label="Filtros"
+      className="grid gap-4 rounded-lg border border-primary-500 bg-primary-900 p-4 sm:grid-cols-3"
+    >
+      <div>
+        <label htmlFor="filtro-texto" className={claseEtiqueta}>
+          Buscar
+        </label>
+        <input
+          ref={inputRef}
+          id="filtro-texto"
+          type="search"
+          placeholder="Nombre de la sala"
+          className={claseCampo}
+          value={texto}
+          onChange={(e) => onTexto(e.target.value)}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="filtro-dificultad" className={claseEtiqueta}>
+          Dificultad
+        </label>
+        <select
+          id="filtro-dificultad"
+          className={claseCampo}
+          value={dificultad}
+          onChange={(e) =>
+            onDificultad(
+              e.target.value === 'todas' ? 'todas' : Number(e.target.value),
+            )
+          }
+        >
+          <option value="todas" selected>
+            Todas
           </option>
-        ))}
-      </select>
-      <input
-        type="number"
-        min={1}
-        placeholder="Jugadores"
-        value={jugadores}
-        onChange={(e) => onJugadores(e.target.value)}
-        className="mx-3"
-      />
-      <button
-        type="button"
-        onClick={onLimpiar}
-        className="rounded-lg border  border-primary-500 bg-primary-100 px-3 py-2 text-sm hover:bg-primary-500"
-      >
-        Limpiar filtros
-      </button>
-    </div>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <option key={n} value={n}>
+              {n}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label htmlFor="filtro-jugadores" className={claseEtiqueta}>
+          Jugadores
+        </label>
+        <input
+          id="filtro-jugadores"
+          type="number"
+          className={claseCampo}
+          value={jugadores}
+          onChange={(e) => onJugadores(e.target.value)}
+          min={1}
+        />
+      </div>
+      <div>
+        <button
+          type="button"
+          onClick={onLimpiar}
+          className={claseBotonPrimario}
+        >
+          Limpiar filtros
+        </button>
+      </div>
+    </section>
   );
 };

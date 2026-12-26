@@ -1,17 +1,21 @@
 import { NavLink, Outlet } from 'react-router';
 
 function claseLink({ isActive }: { isActive: boolean }) {
-  return `rounded px-3 py-2 text-sm font-medium ${
-    isActive ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-200'
+  return `rounded px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+    isActive
+      ? 'bg-brand text-surface'
+      : 'text-slate-300 hover:bg-primary-500 hover:text-white'
   }`;
 }
 
 export function Layout() {
   return (
-    <div className="min-h-screen bg-primary-100">
-      <header className="border-b bg-white">
-        <nav className="mx-auto flex max-w-5xl items-center gap-2 p-4 text-amber-100">
-          <span className="mr-4 font-bold">Salas de escape</span>
+    <div className="min-h-screen">
+      <header className="border-b border-primary-500 bg-primary-900">
+        <nav className="mx-auto flex max-w-5xl items-center gap-2 p-4">
+          <span className="mr-4 text-lg font-bold text-brand">
+            Salas de escape
+          </span>
           <NavLink to="/salas" className={claseLink}>
             Salas
           </NavLink>

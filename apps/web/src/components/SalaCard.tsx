@@ -1,28 +1,25 @@
 import type { Sala } from '@escape/shared';
-import { formatoPrecio } from '../lib/formato';
 import { Link } from 'react-router';
+import { formatoPrecio } from '../lib/formato';
+import { Dificultad } from './Dificultad';
 
-type SalaCardProps = {
-  sala: Sala;
-};
-
-const SalaCard = ({ sala }: SalaCardProps) => {
+export function SalaCard({ sala }: { sala: Sala }) {
   return (
     <Link
       to={`/salas/${sala.id}`}
-      className={'flex flex-col p-1.5 rounded-md shadow-xl bg-primary-100 w-100 min-w-100'}
+      className="block rounded-lg border border-primary-500 bg-primary-900 p-4 transition hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
-      <h3>{sala.nombre}</h3>
-      <p>
-        {sala.tematica} - Dificultad: {sala.dificultad}/5
+      <h2 className="text-lg font-semibold text-white">{sala.nombre}</h2>
+      <div className="mt-2">
+        <Dificultad nivel={sala.dificultad} />
+      </div>
+      <p className="mt-3 text-sm text-slate-300">
+        {sala.minJugadores}–{sala.maxJugadores} jugadores
       </p>
-      <p>
-        {sala.minJugadores} a {sala.maxJugadores} jugadores.
+      <p className="mt-1 font-semibold text-brand">
+        {formatoPrecio.format(sala.precioPorJugador)}{' '}
+        <span className="text-sm font-normal text-slate-400">por jugador</span>
       </p>
-      <p>Duración: {sala.duracionMin} minutos.</p>
-      <p>{formatoPrecio.format(sala.precioPorJugador)} por jugador</p>
     </Link>
   );
-};
-
-export default SalaCard;
+}

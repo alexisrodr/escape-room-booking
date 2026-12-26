@@ -1,64 +1,89 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router';
 import { useSala } from '../hooks/useSala';
 import { formatoPrecio } from '../lib/formato';
+import { Dificultad } from './Dificultad';
 import { ErrorMensaje } from './ErrorMensaje';
-import { Link } from 'react-router';
+import { claseEnlace } from './estilos';
 import { ReservaRapida } from './ReservaRapida';
 
-type DetalleSalaProps = {
-  id: number;
-};
+function Dato({
+  etiqueta,
+  children,
+}: {
+  etiqueta: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="rounded-lg border border-primary-500 bg-primary-900 p-4">
+      <dt className="text-sm text-slate-400">{etiqueta}</dt>
+      <dd className="mt-1 text-lg font-semibold text-white">{children}</dd>
+    </div>
+  );
+}
 
-export function DetalleSala({ id }: DetalleSalaProps) {
-  const { data: sala, isPending, isError, error, refetch } = useSala(id);
+export function DetalleSala({ id }: { id: number }) {
+  const consulta = useSala(id);
 
-  let contenido: ReactNode;
+  const volver = (
+    <Link to="/salas" className={claseEnlace}>
+      ← Volver a las salas
+    </Link>
+  );
 
-  if (isPending) {
-    contenido = (
-      <div className="space-y-2">
-        <div className="h-6 w-1/3 animate-pulse rounded bg-primary-500" />
-        <div className="h-4 w-2/3 animate-pulse rounded bg-primary-500" />
-        <div className="h-4 w-1/2 animate-pulse rounded bg-primary-500" />
+  if (consulta.isPending) {
+    return (
+      <div className="space-y-4">
+        {volver}
+        <div role="status" className="animate-pulse space-y-4">
+          <span className="sr-only">Cargando sala…</span>
+          <div className="h-8 w-2/3 rounded bg-primary-900" />
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {[0, 1, 2, 3].map((n) => (
+              <div key={n} className="h-20 rounded-lg bg-primary-900" />
+            ))}
+          </div>
+        </div>
       </div>
-    );
-  } else if (isError) {
-    contenido = (
-      <ErrorMensaje
-        titulo="No pudimos cargar el detalle"
-        mensaje={error.message}
-        onReintentar={() => refetch()}
-      />
-    );
-  } else {
-    contenido = (
-      <>
-        <h2 className="text-xl font-semibold">{sala.nombre}</h2>
-        <p className="text-sm text-slate-400">
-          {sala.tematica} · Dificultad {sala.dificultad}/5
-        </p>
-        <p className="mt-2 text-sm">
-          De {sala.minJugadores} a {sala.maxJugadores} jugadores. Cada turno
-          dura {sala.duracionMin} min y la sala se resetea en {sala.reseteoMin}{' '}
-          min.
-        </p>
-        <p className="mt-2 font-medium">
-          {formatoPrecio.format(sala.precioPorJugador)} por jugador
-        </p>
-        <ReservaRapida sala={sala} />
-      </>
     );
   }
 
+  if (consulta.isError) {
+    return (
+      <div className="space-y-4">
+        {volver}
+        <ErrorMensaje
+          titulo="No pudimos cargar la sala"
+          mensaje={consulta.error.message}
+          onReintentar={() => void consulta.refetch()}
+        />
+      </div>
+    );
+  }
+
+  const sala = consulta.data;
+
   return (
-    <div>
-      {contenido}
-      <Link
-        type="button"
-        className="mt-3 rounded-lg border border-primary-500 bg-primary-100 px-3 py-1 text-sm hover:bg-primary-500" 
-        to="/salas">
-        ← Volver a las salas
-      </Link>
+    <div className="space-y-6">
+      {volver}
+      <h1 className="text-3xl font-bold text-white">{sala.nombre}</h1>
+
+      <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+        <Dato etiqueta="Dificultad">
+          <Dificultad nivel={sala.dificultad} />
+        </Dato>
+        <Dato etiqueta="Jugadores">
+          {sala.minJugadores}–{sala.maxJugadores}
+        </Dato>
+        <Dato etiqueta="Duración">{sala.duracionMin} min</Dato>
+        <Dato etiqueta="Por jugador">
+          <span className="text-brand">
+            {formatoPrecio.format(sala.precioPorJugador)}
+          </span>
+        </Dato>
+      </dl>
+
+      <ReservaRapida sala={sala} />
     </div>
   );
 }
