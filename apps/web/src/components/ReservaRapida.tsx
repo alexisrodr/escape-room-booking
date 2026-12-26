@@ -1,18 +1,22 @@
 import type { Sala } from '@escape/shared';
 import { useCrearReserva } from '../hooks/useCrearReserva';
+import { claseBotonPrimario } from './estilos';
 
 function inicioDePrueba(): string {
   const d = new Date();
   d.setUTCDate(d.getUTCDate() + 1);
   d.setUTCHours(15, 0, 0, 0);
-  return d.toISOString(); // UTC, como exige el esquema
+  return d.toISOString();
 }
 
 export function ReservaRapida({ sala }: { sala: Sala }) {
   const crear = useCrearReserva();
 
   return (
-    <div className="mt-4">
+    <div className="rounded-lg border border-primary-500 bg-primary-900 p-4">
+      <h2 className="mb-3 text-lg font-semibold text-white">
+        Reserva de prueba
+      </h2>
       <button
         type="button"
         disabled={crear.isPending}
@@ -23,17 +27,19 @@ export function ReservaRapida({ sala }: { sala: Sala }) {
             inicio: inicioDePrueba(),
           })
         }
-        className="rounded bg-indigo-600 px-4 py-2 text-white disabled:opacity-50"
+        className={claseBotonPrimario}
       >
-        {crear.isPending ? 'Reservando…' : 'Reserva de prueba'}
+        {crear.isPending ? 'Reservando…' : 'Reservar mañana a las 15 (UTC)'}
       </button>
       {crear.isError && (
-        <p role="alert" className="mt-2 text-red-600">
+        <p role="alert" className="mt-3 text-sm text-red-300">
           {crear.error.message}
         </p>
       )}
       {crear.isSuccess && (
-        <p className="mt-2 text-green-700">Reserva #{crear.data.id} confirmada</p>
+        <p role="status" className="mt-3 text-sm text-emerald-300">
+          Reserva #{crear.data.id} confirmada
+        </p>
       )}
     </div>
   );
