@@ -1,21 +1,11 @@
 import { delay, http, HttpResponse } from 'msw';
-import type { Reserva, Sala } from '@escape/shared';
+import { CrearReservaSchema, type Reserva, type Sala } from '@escape/shared';
 import { salasDemo } from '../data/salas';
+
+const reservas: Reserva[] = [];
 
 const salas: Sala[] = salasDemo;
 
-const reservas: Reserva[] = [
-  {
-    id: 1,
-    salaId: 1,
-    usuarioId: 1,
-    inicio: '2026-12-28T21:00:00Z',
-    fin: '2026-12-28T22:00:00Z',
-    jugadores: 4,
-    precioTotal: 32000,
-    estado: 'confirmada',
-  },
-];
 
 export const handlers = [
   http.get('/api/salas', async () => {
@@ -39,4 +29,49 @@ export const handlers = [
     await delay(400);
     return HttpResponse.json(reservas);
   }),
+
+ http.post('/api/reservas', async ({ request }) => {
+  await delay(600);
+
+  const parseo = CrearReservaSchema.safeParse(await request.json());
+  if (!parseo.success) {
+    return HttpResponse.json({ mensaje: 'Datos inválidos' }, { status: 400 });
+  }
+  const { salaId, jugadores, inicio } = parseo.data;
+
+  const sala = salas.find((s) => s.id === salaId); // tu array de salas del handler
+  if (!sala) {
+    return HttpResponse.json({ mensaje: 'Sala inexistente' }, { status: 404 });
+  }
+  if (jugadores < sala.minJugadores || jugadores > sala.maxJugadores) {
+    return HttpResponse.json({ mensaje: 'Cantidad de jugadores no permitida' }, { status: 400 });
+  }
+
+  // El servidor calcula fin, precio y estado: el cliente no los manda.
+  const ini = new Date(inicio).getTime();
+  const fin = ini + sala.duracionMin * 60_000;
+
+  const ocupada = reservas.some(
+    (r) =>
+      r.salaId === salaId &&
+      ini < new Date(r.fin).getTime() &&
+      fin > new Date(r.inicio).getTime(),
+  );
+  if (ocupada) {
+    return HttpResponse.json({ mensaje: 'Horario ocupado' }, { status: 409 });
+  }
+
+  const nueva: Reserva = {
+    id: reservas.length + 1,
+    salaId,
+    jugadores,
+    inicio,
+    fin: new Date(fin).toISOString(),
+    precioTotal: sala.precioPorJugador * jugadores,
+    estado: 'confirmada',
+    usuarioId: 1
+  };
+  reservas.push(nueva);
+  return HttpResponse.json(nueva, { status: 201 });
+}),
 ];
