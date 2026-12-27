@@ -90,6 +90,14 @@ export const CrearReservaSchema = ReservaBase.pick({
 
 export type CrearReserva = z.infer<typeof CrearReservaSchema>;
 
+///
+
+export const CancelarReservaSchema = z.object({
+  estado: z.literal('cancelada'),
+});
+
+export type CancelarReservaSchema = z.infer<typeof CancelarReservaSchema>;
+
 ///ERRORES
 
 export function mostrarErrores(error: z.ZodError): string[] {
